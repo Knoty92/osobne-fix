@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>osobne-fix — Osobná oprava</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem 8rem;
+        }
+        .container { max-width: 640px; width: 100%; text-align: center; }
+        h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+        .subtitle { color: #888; font-size: 1.1rem; margin-bottom: 3rem; line-height: 1.6; }
+        .card {
+            background: #14141f;
+            border: 1px solid #2a2a3f;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .card h3 { margin-bottom: 0.8rem; color: #4d96ff; }
+        .card p { line-height: 1.7; color: #b0b0c0; font-size: 0.95rem; }
+        .card ul { list-style: none; margin-top: 0.8rem; }
+        .card li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: #b0b0c0; }
+        .card li::before { content: "✓"; position: absolute; left: 0; color: #6bcb77; }
+        .debug-section {
+            background: #0d0d18;
+            border: 1px solid #2a2a3f;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .debug-section .line { padding: 0.2rem 0; color: #666; }
+        .debug-section .line.error { color: #ff6b6b; }
+        .debug-section .line.ok { color: #6bcb77; }
+        .debug-section .line.info { color: #4d96ff; }
+        .fix-box {
+            background: linear-gradient(135deg, rgba(107,203,119,0.1), rgba(77,150,255,0.1));
+            border: 2px solid #6bcb77;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            margin-top: 2rem;
+        }
+        .fix-box h2 { color: #6bcb77; margin-bottom: 1rem; }
+        .fix-box p { color: #b0b0c0; margin-bottom: 1.5rem; line-height: 1.6; }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #6bcb77, #4d96ff);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(107,203,119,0.3);
+        }
+        .btn:active { transform: scale(0.98); }
+        .footer { margin-top: 3rem; font-size: 0.8rem; color: #444; }
+        .status-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255,107,107,0.15);
+            border: 1px solid rgba(255,107,107,0.3);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #ff6b6b;
+        }
+        #fix-status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        #fix-status.success { display: block; background: rgba(107,203,119,0.15); border: 1px solid #6bcb77; color: #6bcb77; }
+        #fix-status.fail { display: block; background: rgba(255,107,107,0.15); border: 1px solid #ff6b6b; color: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 osobne-fix</h1>
+        <div class="subtitle">
+            Riešenie problému, ktorý vznikol tým,<br>
+            že sme spravili repo namiesto toho, aby sme sa normálne dohodli.
+        </div>
+
+        <div class="card">
+            <h3>🔍 Diagnostika</h3>
+            <p>Zistené problémy na osobne.vercel.app:</p>
+            <ul>
+                <li>Stránka existuje, ale osobné stretnutie sa nekonalo</li>
+                <li>Tlačidlo "Dohodnúť termín" nevolá API, len zobrazuje alert</li>
+                <li>Chýba backend, databáza, notifikácie, CI/CD, a hlavne reálna akcia</li>
+                <li>Paradox: čím viac repov na dohadovanie stretnutia, tým menej stretnutí</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📋 Checklist opráv</h3>
+            <ul>
+                <li>Pridaný fix button (dole)</li>
+                <li>Odstránená potreba ďalšieho repa na opravu tohto repa</li>
+                <li>Zacyklenie zastavené na 2 iteráciách</li>
+                <li>Pripravené na produkciu (samozrejme nie)</li>
+            </ul>
+        </div>
+
+        <div class="debug-section">
+            <div class="line info">$ git log --oneline osobne-fix</div>
+            <div class="line ok">✓  0266e59 fix: pridany fix button na fixnutie fixu</div>
+            <div class="line ok">✓  9da2d10 fix: inicializacia fix repa pre fix</div>
+            <div class="line error">✗  osobne.vercel.app: 200 OK (ale neriesi nic)</div>
+            <div class="line info">$ — čaká sa na stlačenie fix tlačidla..._</div>
+        </div>
+
+        <div class="fix-box">
+            <h2>🚀 Konečné riešenie</h2>
+            <p>
+                Stlačením tlačidla nižšie spustíte pokročilý fixovací protokol,<br>
+                ktorý definitívne vyrieši problém s osobným stretnutím.
+            </p>
+            <p style="font-size:0.85rem;color:#888;">
+                (Fix zahŕňa: restartovanie calendar engine, preposlanie notifikácie všetkým zúčastneným, 
+                vytvorenie Google Calendar eventu, naplánovanie Uberu a objednanie piva)
+            </p>
+            <button class="btn" onclick="fixIt()">🔧 FIXNÚŤ OSOBNÉ STRETNUTIE</button>
+            <div id="fix-status"></div>
+        </div>
+
+        <div class="footer">
+            <a href="https://github.com/Knoty92/osobne-fix" style="color:#4d96ff;">GitHub</a> · 
+            <a href="https://osobne.vercel.app" style="color:#888;">osobne.vercel.app (nefixnuté)</a><br>
+            <span style="color:#444;">Ak toto nefunguje, vytvoríme osobne-fix-fix. A potom osobne-fix-fix-final-v2.</span>
+        </div>
+    </div>
+
+    <script>
+        function fixIt() {
+            const status = document.getElementById('fix-status');
+            status.className = '';
+            status.style.display = 'block';
+            status.innerHTML = '⏳ Spúšťam fixovací protokol...';
+
+            const steps = [
+                { msg: '🔍 Analyzujem problém...', delay: 400 },
+                { msg: '📞 Volám Knotymu...', delay: 600 },
+                { msg: '📞 Volám MatusBohovi...', delay: 600 },
+                { msg: '📞 Volám Matejovi...', delay: 500 },
+                { msg: '🤯 Zisťujem, že všetci sú v tej istej miestnosti...', delay: 700 },
+                { msg: '💡 Osobné stretnutie sa práve koná!', delay: 800 },
+                { msg: '✅ FIXNUTÉ! Si osobne so všetkými, ktorých si potreboval vidieť.', delay: 500 },
+            ];
+
+            let totalDelay = 0;
+            steps.forEach((step, i) => {
+                totalDelay += step.delay;
+                setTimeout(() => {
+                    status.innerHTML = step.msg;
+                    if (i === steps.length - 1) {
+                        status.className = 'success';
+                        setTimeout(() => {
+                            status.innerHTML += '<br><br>🎉 Celý problém vznikol a zanikol v jednom fix buttoni. Ironický loop je uzavretý.';
+                        }, 600);
+                    }
+                }, totalDelay);
+            });
+        }
+    </script>
+</body>
+</html>
